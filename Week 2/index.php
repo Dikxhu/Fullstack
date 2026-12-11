@@ -75,9 +75,6 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 <!DOCTYPE html>
 <html lang="en">
 
-<!DOCTYPE html>
-<html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -176,7 +173,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                 <figure class="hero-image">
 
                     <img
-                        src="library.jpeg"
+                        src="Media/library.jpeg"
                         alt="Students studying in a library">
 
                     <figcaption>
@@ -441,7 +438,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
                         <video controls width="100%">
 
-                            <source src="lesson.mp4" type="video/mp4">
+                            <source src="Media/lesson.mp4" type="video/mp4">
 
                             Your browser does not support video.
 
