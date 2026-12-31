@@ -399,6 +399,43 @@ ul {
     font-size: 14px;
 }
 
+/* COURSE SUMMARY BOX */
+
+.summary-box {
+    background: linear-gradient(120deg, #fce9f3, #eee5fa);
+    padding: 28px;
+    border-radius: 15px;
+}
+
+.summary-list {
+    list-style: none;
+    margin-bottom: 20px;
+}
+
+.summary-list li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e3d4ed;
+    color: #574265;
+    font-size: 15px;
+}
+
+.summary-list li::before {
+    content: "→ ";
+    color: #b16da9;
+    font-weight: bold;
+}
+
+.summary-list li:last-child {
+    border-bottom: none;
+}
+
+.total-weeks {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #74528d;
+    font-size: 15px;
+}
+
 
 /* SIDEBAR */
 

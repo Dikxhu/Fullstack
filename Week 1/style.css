@@ -310,6 +310,19 @@ ul {
     transition: 0.3s;
 }
 
+.resource-card:last-child {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.resource-card:last-child .resource-icon {
+    font-size: 48px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
 .resource-card:hover {
     background-color: #fcf2fa;
     transform: translateY(-4px);
@@ -643,6 +656,18 @@ ul {
 
     .resource-grid {
         grid-template-columns: 1fr;
+    }
+
+    .resource-card:last-child {
+        grid-column: auto;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+    }
+
+    .resource-card:last-child .resource-icon {
+        font-size: 30px;
+        margin-bottom: 12px;
     }
 
     .sidebar {

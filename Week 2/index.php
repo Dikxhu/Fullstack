@@ -99,6 +99,7 @@ $totalWeeks = getTotalWeeks($featuredCourses);
                 <ul class="nav-links">
                     <li><a href="#home">Home</a></li>
                     <li><a href="#courses">Courses</a></li>
+                    <li><a href="#beginner">Beginner</a></li>
                     <li><a href="#resources">Resources</a></li>
                     <li><a href="#media">Media</a></li>
                     <li><a href="#about">About</a></li>
@@ -217,27 +218,25 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
                     <div class="course-grid">
 
+                        <?php foreach ($featuredCourses as $course): ?>
 
-                        <!-- COURSE 1 -->
                         <article class="course-card">
 
                             <img
-                                src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=600"
-                                alt="Computer programming on a laptop">
+                                src="<?= htmlspecialchars($course['image']) ?>"
+                                alt="<?= htmlspecialchars($course['alt']) ?>">
 
                             <div class="card-body">
 
-                                <span class="category">TECHNOLOGY</span>
+                                <span class="category">
+                                    <?= htmlspecialchars(strtoupper($course['category']['Name'])) ?>
+                                </span>
 
-                                <h3>Web Development</h3>
+                                <h3><?= htmlspecialchars($course['title']) ?></h3>
 
-                                <p>
-                                    Learn HTML, CSS, JavaScript, and modern
-                                    web technologies.
-                                </p>
+                                <p><?= htmlspecialchars($course['description']) ?></p>
 
-                                <a href="https://developer.mozilla.org/en-US/docs/Learn_web_development"
-                                   target="_blank">
+                                <a href="<?= htmlspecialchars($course['url']) ?>" target="_blank">
                                     Start Learning →
                                 </a>
 
@@ -245,27 +244,51 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
                         </article>
 
+                        <?php endforeach; ?>
 
-                        <!-- COURSE 2 -->
+                    </div>
+
+                </section>
+
+
+                <!-- BEGINNER COURSES SECTION (array_filter) -->
+                <section class="section" id="beginner">
+
+                    <div class="section-heading">
+
+                        <div>
+                            <span class="tag">START HERE</span>
+
+                            <h2>Beginner Courses</h2>
+
+                            <p>
+                                Perfect starting points for new learners.
+                            </p>
+                        </div>
+
+                    </div>
+
+                    <div class="course-grid">
+
+                        <?php foreach ($beginnerCourses as $course): ?>
+
                         <article class="course-card">
 
                             <img
-                                src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600"
-                                alt="Mathematical equations">
+                                src="<?= htmlspecialchars($course['image']) ?>"
+                                alt="<?= htmlspecialchars($course['alt']) ?>">
 
                             <div class="card-body">
 
-                                <span class="category">SCIENCE</span>
+                                <span class="category">
+                                    <?= htmlspecialchars(strtoupper($course['category']['Name'])) ?>
+                                </span>
 
-                                <h3>Mathematics</h3>
+                                <h3><?= htmlspecialchars($course['title']) ?></h3>
 
-                                <p>
-                                    Explore algebra, calculus, statistics,
-                                    and problem solving.
-                                </p>
+                                <p><?= htmlspecialchars($course['description']) ?></p>
 
-                                <a href="https://www.khanacademy.org/math"
-                                   target="_blank">
+                                <a href="<?= htmlspecialchars($course['url']) ?>" target="_blank">
                                     Start Learning →
                                 </a>
 
@@ -273,33 +296,45 @@ $totalWeeks = getTotalWeeks($featuredCourses);
 
                         </article>
 
+                        <?php endforeach; ?>
 
-                        <!-- COURSE 3 -->
-                        <article class="course-card">
+                    </div>
 
-                            <img
-                                src="https://images.unsplash.com/photo-1455390582262-044cdead277a?w=600"
-                                alt="Notebook and pen">
+                </section>
 
-                            <div class="card-body">
 
-                                <span class="category">LANGUAGE</span>
+                <!-- COURSE AT A GLANCE (array_map) + TOTAL STUDY TIME (array_reduce) -->
+                <section class="section" id="summary">
 
-                                <h3>English Learning</h3>
+                    <div class="section-heading">
 
-                                <p>
-                                    Improve grammar, vocabulary, writing,
-                                    and communication.
-                                </p>
+                        <div>
+                            <span class="tag">OVERVIEW</span>
 
-                                <a href="https://www.bbc.co.uk/learningenglish"
-                                   target="_blank">
-                                    Start Learning →
-                                </a>
+                            <h2>Courses at a Glance</h2>
 
-                            </div>
+                            <p>
+                                A quick summary of all available courses.
+                            </p>
+                        </div>
 
-                        </article>
+                    </div>
+
+                    <div class="summary-box">
+
+                        <ul class="summary-list">
+
+                            <?php foreach ($courseSummaries as $summary): ?>
+
+                                <li><?= htmlspecialchars($summary) ?></li>
+
+                            <?php endforeach; ?>
+
+                        </ul>
+
+                        <p class="total-weeks">
+                            Total study time: <?= htmlspecialchars(formatDuration($totalWeeks)) ?>
+                        </p>
 
                     </div>
 
